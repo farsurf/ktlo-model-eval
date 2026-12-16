@@ -1,6 +1,6 @@
 # Decision logs
 
-One file per counted run, 21 in all: `map<seed>_<model>.jsonl`. Each line is one JSON object. Lines are in time order.
+One file per run, 21 in all: `map<seed>_<model>.jsonl`. Each line is one JSON object. Lines are in time order.
 
 ## Decision lines (one per model call)
 

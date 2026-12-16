@@ -2,7 +2,7 @@
 
 Seven AI models each played the same zombie survival game, **Keep the Lights On: Zombie Town**
 ([play it](https://ktlo.farsurf.com)), alone, for 30 minutes of game time, on three maps. This repository holds
-everything behind the results: the system prompt word for word, the decision logs of all 21 counted runs, the results
+everything behind the results: the system prompt word for word, the decision logs of all 21 runs, the results
 table, the full recordings, and a kit to run your own model the same way.
 
 Results page: **https://ktlo-eval.farsurf.com/**
@@ -31,8 +31,8 @@ Multiplier, decisions, tokens and cost of every run are in [`results.csv`](resul
 ## Method in one line
 
 Same game, same three maps (seeds 4242, 1001, 7777), same ~21,000-word rulebook and task given to every model before
-every decision, thinking level "low" for every model, the game paused while the model was thinking, one counted run per
-model per map: 21 counted runs.
+every decision, thinking level "low" for every model, the game paused while the model was thinking, one run per
+model per map: 21 runs.
 
 Each surviving run lived through the same seven real days; the score differs by the day multiplier, which rises when the
 player adds beds or finishes serum steps, the first of which is rescuing the missing scientist. Three maps and one run per
@@ -43,10 +43,10 @@ model per map show a clear spread, not a statistical ranking.
 | Path | Contents |
 |---|---|
 | [`prompts/`](prompts/) | The system prompt every model was given, word for word: the manual (`manual.txt`), the player's guide (`guide.md`) and the task (`task.txt`), and how they are put together. |
-| [`logs/`](logs/) | The decision logs of the 21 counted runs, one JSON line per decision: what the model chose, the short reason it wrote, the game state, token usage. Fields are described in [`logs/README.md`](logs/README.md). |
+| [`logs/`](logs/) | The decision logs of the 21 runs, one JSON line per decision: what the model chose, the short reason it wrote, the game state, token usage. Fields are described in [`logs/README.md`](logs/README.md). |
 | [`results.csv`](results.csv) | One row per run: model, map, day reached, alive at the end or died, multiplier, decisions, tokens, cost, and the names of its log and recording. |
 | [`kit/`](kit/) | The reproduction kit: run your own model in the game with the same rulebook, task and turn-taking rules. |
-| [Releases](../../releases) | Full recordings of the 21 counted runs, start to finish (MP4, about 5.5 GB in all), and `kit.zip`. |
+| [Releases](../../releases) | Full recordings of the 21 runs, start to finish (MP4, about 5.5 GB in all), and `kit.zip`. |
 
 ## Run your own model
 
