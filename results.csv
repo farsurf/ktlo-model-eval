@@ -1,0 +1,22 @@
+model,thinking,map,day_reached,multiplier,alive_at_end,decisions,uncached_input_tokens,cache_read_tokens,cache_write_tokens,output_tokens,cost_usd,cost_basis,log_file,recording_file
+GPT-6.2 Astra,low,4242,28,5,yes,214,2696875,4915881,0,35249,24.95,"estimate: GPT-6.3 cache hit rate applied",logs/map4242_gpt-6.2-astra.jsonl,map4242-gpt-6.2-astra-day28.mp4
+GPT-6.2 Astra,low,1001,26,5,yes,192,2422316,4415412,0,32030,22.43,"estimate: GPT-6.3 cache hit rate applied",logs/map1001_gpt-6.2-astra.jsonl,map1001-gpt-6.2-astra-day26.mp4
+GPT-6.2 Astra,low,7777,26,5,yes,204,2622049,4779488,0,34961,24.29,"estimate: GPT-6.3 cache hit rate applied",logs/map7777_gpt-6.2-astra.jsonl,map7777-gpt-6.2-astra-day26.mp4
+GPT-6.3 Astra,low,4242,27,5,yes,237,3997553,7009920,0,20823,35.62,"estimate: cache hits as reported",logs/map4242_gpt-6.3-astra.jsonl,map4242-gpt-6.3-astra-day27.mp4
+GPT-6.3 Astra,low,1001,28,5,yes,184,3090833,5534720,0,16961,27.62,"estimate: cache hits as reported",logs/map1001_gpt-6.3-astra.jsonl,map1001-gpt-6.3-astra-day28.mp4
+GPT-6.3 Astra,low,7777,23,5,yes,197,3141608,6102656,0,16753,28.24,"estimate: cache hits as reported",logs/map7777_gpt-6.3-astra.jsonl,map7777-gpt-6.3-astra-day23.mp4
+Claude Fable 5.2,low,4242,25,5,yes,165,2548556,8049195,0,33932,23.36,measured: Anthropic API,logs/map4242_claude-fable-5.2.jsonl,map4242-claude-fable-5.2-day25.mp4
+Claude Fable 5.2,low,1001,21,5,yes,157,2378037,7658931,0,33746,21.91,measured: Anthropic API,logs/map1001_claude-fable-5.2.jsonl,map1001-claude-fable-5.2-day21.mp4
+Claude Fable 5.2,low,7777,21,4,yes,147,2254145,7171101,0,33609,20.81,measured: Anthropic API,logs/map7777_claude-fable-5.2.jsonl,map7777-claude-fable-5.2-day21.mp4
+DeepSeek V4.1 Flash 1017,low,4242,20,4,yes,153,1671703,4902400,0,129844,0.34,measured: DeepSeek API,logs/map4242_deepseek-v4.1-flash-1017.jsonl,map4242-deepseek-v4.1-flash-1017-day20.mp4
+DeepSeek V4.1 Flash 1017,low,1001,22,4,yes,174,1863038,5573632,0,164533,0.39,measured: DeepSeek API,logs/map1001_deepseek-v4.1-flash-1017.jsonl,map1001-deepseek-v4.1-flash-1017-day22.mp4
+DeepSeek V4.1 Flash 1017,low,7777,18,4,yes,191,2001946,6118656,0,189228,0.43,measured: DeepSeek API,logs/map7777_deepseek-v4.1-flash-1017.jsonl,map7777-deepseek-v4.1-flash-1017-day18.mp4
+DeepSeek V4.1 Flash 1214,low,4242,18,3,yes,146,1646769,4683264,0,234731,0.40,measured: DeepSeek API,logs/map4242_deepseek-v4.1-flash-1214.jsonl,map4242-deepseek-v4.1-flash-1214-day18.mp4
+DeepSeek V4.1 Flash 1214,low,1001,19,4,yes,171,1883261,5499008,0,267209,0.46,measured: DeepSeek API,logs/map1001_deepseek-v4.1-flash-1214.jsonl,map1001-deepseek-v4.1-flash-1214-day19.mp4
+DeepSeek V4.1 Flash 1214,low,7777,16,4,yes,196,2222911,6292224,0,227334,0.49,measured: DeepSeek API,logs/map7777_deepseek-v4.1-flash-1214.jsonl,map7777-deepseek-v4.1-flash-1214-day16.mp4
+Claude Opus 5.5,low,4242,16,3,yes,143,286,6931020,2266802,32664,13.37,"measured tokens, priced at API rates",logs/map4242_claude-opus-5.5.jsonl,map4242-claude-opus-5.5-day16.mp4
+Claude Opus 5.5,low,1001,17,3,yes,154,308,7467930,2486680,38344,14.70,"measured tokens, priced at API rates",logs/map1001_claude-opus-5.5.jsonl,map1001-claude-opus-5.5-day17.mp4
+Claude Opus 5.5,low,7777,16,3,yes,164,328,7956030,2608853,39408,15.42,"measured tokens, priced at API rates",logs/map7777_claude-opus-5.5.jsonl,map7777-claude-opus-5.5-day16.mp4
+Gemini 4 Carbon,low,4242,7,4,no,125,2120545,3253817,0,21525,9.56,"estimate: cache hits as reported",logs/map4242_gemini-4-carbon.jsonl,map4242-gemini-4-carbon-day7-died.mp4
+Gemini 4 Carbon,low,1001,6,3,no,126,1191587,4119750,0,22547,6.04,"estimate: cache hits as reported",logs/map1001_gemini-4-carbon.jsonl,map1001-gemini-4-carbon-day6-died.mp4
+Gemini 4 Carbon,low,7777,11,4,no,129,1812418,3691296,0,22229,8.43,"estimate: cache hits as reported",logs/map7777_gemini-4-carbon.jsonl,map7777-gemini-4-carbon-day11-died.mp4

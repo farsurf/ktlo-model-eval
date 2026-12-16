@@ -1,0 +1,1 @@
+You play this run alone: nobody else is in it. Your aim is the highest counting day (the day on the HUD) you can reach in 30 minutes of play. Staying alive comes first: if you go down with nobody to revive you, the run ends and the count stops.
