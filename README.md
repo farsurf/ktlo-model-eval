@@ -64,8 +64,7 @@ Claude's API). Nothing else to install.
 5. Start the game as the kit tells you. After 30 game minutes it prints the day reached and writes a log like the ones
    in `logs/`.
 
-Your score will not be directly comparable with ours: today the public game keeps running while your model answers,
-while our runs paused it. Step-by-step instructions, our exact settings per model, costs to expect, and how to use your
+The game pauses while your model answers, as in our runs. Step-by-step instructions, our exact settings per model, costs to expect, and how to use your
 own prompt are in [`kit/README.txt`](kit/README.txt).
 
 ## License

@@ -7,10 +7,8 @@ model comparison. The score is the day shown on screen at the end.
 
 READ THIS FIRST: THE PUBLIC GAME IS NOT QUITE WHAT WE TESTED ON
 ---------------------------------------------------------------
-- On the public game the clock KEEPS RUNNING while your model is answering. A slower model therefore gets fewer
-  decisions, and the character carries on with its last plan, or stands, in the meantime.
-- Our published results were produced WITH the game paused while each model was thinking. Your scores are not directly
-  comparable with ours, least of all for a slow model.
+- The game pauses while your model is answering, as in our published runs, so a slow model loses nothing by being slow.
+  The program says so when it starts, and warns you if the game kept running during an answer.
 - The game is updated continuously, which can change results slightly. Today the public game also shows an AI a little
   less than the version we tested (for example, not the day multiplier).
 
@@ -52,18 +50,14 @@ STEP BY STEP
    The panel now says "Your own model". If signing in took you to another page, open the printed address again.
    Do not start a game before this: the game's own built-in AI would play instead, using your account's AI points.
 
-6. Press "Play with friends" (NOT "Play"), then "Make a room". The game shows "Room" and a 4-character code.
-   Type that code into the terminal and press Enter. Stay alone in the room: do not send the link to anyone.
-   (The program needs the room to stay connected to your game. Our own runs were solo, without a room.)
+6. Press "Play", without changing the character or anything else. Keep the game tab visible on screen (not minimized,
+   not behind another tab) and leave the keyboard and mouse alone in the game.
 
-7. Press "Start" in the game, without changing the character or anything else. Keep the game tab visible on screen (not
-   minimized, not behind another tab) and leave the keyboard and mouse alone in the game.
-
-8. The terminal prints one line per decision. After 30 game minutes, or when the character dies, it prints the day
+7. The terminal prints one line per decision. After 30 game minutes, or when the character dies, it prints the day
    reached. Ctrl+C stops early. Expect a little over 30 minutes.
 
-The program checks the game each time it starts. If a later version of the game can pause while your model thinks, or no
-longer needs a room, it says so and tells you to press "Play" instead. Follow what it prints.
+The program checks the game each time it starts. If the game you open cannot pause while your model thinks, or needs a
+room, it says so and tells you what to press instead. Follow what it prints.
 
 For another run, start the program again and open the NEW address it prints.
 
@@ -71,7 +65,7 @@ For another run, start the program again and open the NEW address it prints.
 OUR SETTINGS
 ------------
 Maps: --seed 4242 (default), --seed 1001, --seed 7777. Thinking: low (default). Each run: 30 game minutes, the game
-pausing while the model answers (the public game does not pause today, see above).
+pausing while the model answers.
 
   GPT-6.2 Astra, GPT-6.3 Astra    defaults: low, at most 2000 tokens an answer, JSON output mode, 45 s per call
   Gemini 4 Carbon                 the same; on maps 1001 and 7777 we used --call-timeout-s 120
@@ -96,8 +90,6 @@ the rules for when the model is asked and what the program sends it, the three m
 Not the same, or not guaranteed:
 - A model's answers differ from run to run. We ran each model ONCE on each map. Your day will very likely differ from
   ours, and a few days either way says nothing about which model is better.
-- The public game does not pause while the model answers; our runs did (see "Read this first").
-- On the public game you play in a room with only you in it; our runs were played alone without a room.
 - The game is updated continuously. Our runs used the game as it was on 11 December 2026. What the character can do and
   what an AI is told about it can differ, and the rulebook may mention something the public game does not have yet.
 - Model services can change what is behind a model name.
@@ -136,9 +128,9 @@ Your API key is not in it.
 
 IF SOMETHING GOES WRONG
 -----------------------
-- Stays at "Waiting for the run to start": did you press "Start" in the room? Is the room code you typed the one on
-  screen? Does the panel say "Your own model" (step 5)? Did you open the address printed by the program that is running
-  now? If you changed one of these, start the program again.
+- Stays at "Waiting for the run to start": did you press "Play" (or, if the program asked for a room, "Start" in the
+  room, with the room code you typed the one on screen)? Does the panel say "Your own model" (step 5)? Did you open the
+  address printed by the program that is running now? If you changed one of these, start the program again.
 - "model 401" or "model 403": the API key is wrong or has no access.
 - "model 404": check --api and --model.
 - "model 400" mentioning reasoning_effort or thinking: add --think none.
