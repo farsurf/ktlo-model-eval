@@ -8,7 +8,9 @@ model comparison. The score is the day shown on screen at the end.
 READ THIS FIRST: THE PUBLIC GAME IS NOT QUITE WHAT WE TESTED ON
 ---------------------------------------------------------------
 - The game pauses while your model is answering, as in our published runs, so a slow model loses nothing by being slow.
-  The program says so when it starts, and warns you if the game kept running during an answer.
+  The program says so when it starts. After each question is sent, the game can run on for a second or two before it
+  stops; it then stays stopped until the answer arrives. If an answer takes longer than 4 seconds and the game clock
+  moved 4 seconds or more meanwhile, the program prints a WARNING: that run is not comparable with ours.
 - The game is updated continuously, which can change results slightly. Today the public game also shows an AI a little
   less than the version we tested (for example, not the day multiplier).
 
@@ -48,12 +50,21 @@ STEP BY STEP
      b. "Redeem a code": enter the tester code KTLO-OPEN.
      c. "Advanced: connect your own model", then "Use my own model".
    The panel now says "Your own model". If signing in took you to another page, open the printed address again.
+   The panel may tell you to use the code and key shown under the AI's status: you do not need to type them anywhere,
+   the address the program printed already contains them.
    Do not start a game before this: the game's own built-in AI would play instead, using your account's AI points.
 
-6. Press "Play", without changing the character or anything else. Keep the game tab visible on screen (not minimized,
-   not behind another tab) and leave the keyboard and mouse alone in the game.
+6. Press "Play", without changing the character or anything else. Keep the game tab visible on screen: not minimized,
+   not behind another tab, and not covered by another window. A hidden or covered game stops completely, model or no
+   model, so nothing you measure then means anything. Leave the keyboard and mouse alone in the game.
 
-7. The terminal prints one line per decision. After 30 game minutes, or when the character dies, it prints the day
+7. The terminal prints one line per decision, for example:
+
+     #10  game 00:40  Day 1  1.9s  walk_to, bag_in
+
+   "game 00:40" is the game clock at the moment the model was asked. "1.9s" is how long the model took to answer, in
+   real time. The difference between the game clocks of two lines is mostly the time the character spent carrying out
+   the previous actions, not the model's thinking. After 30 game minutes, or when the character dies, it prints the day
    reached. Ctrl+C stops early. Expect a little over 30 minutes.
 
 The program checks the game each time it starts. If the game you open cannot pause while your model thinks, or needs a
@@ -134,6 +145,6 @@ IF SOMETHING GOES WRONG
 - "model 401" or "model 403": the API key is wrong or has no access.
 - "model 404": check --api and --model.
 - "model 400" mentioning reasoning_effort or thinking: add --think none.
-- "The game page has stopped reporting": bring the game tab back to the front.
+- "The game page has stopped reporting": bring the game tab and its window back to the front.
 
 node run.mjs --help lists every option. brain.cjs holds the rules for when the model is asked.
