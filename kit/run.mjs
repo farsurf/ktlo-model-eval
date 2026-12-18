@@ -234,6 +234,12 @@ while (true) {
   let out, parsed = null, err = null;
   try {
     out = await ask(system, req.messages[0].content);
+    // on a game that pauses, the game clock must not have moved during a long answer. Read it before the answer is sent,
+    // while the game still waits: once sent, the game plays it and its clock goes on.
+    if (CAN_PAUSE && !warnedNoPause && out.ms > 4000) {
+      const now = await getState().catch(() => null);
+      if (now?.state && now.state.t - st.t >= 4) { warnedNoPause = true; console.log('WARNING: the game kept running while your model was answering. This run is not comparable with ours.'); log({ t: Date.now() - t0, warning: 'game did not pause' }); }
+    }
     parsed = brain.parse(out.text);
     await send(parsed.actions, parsed.thought || null, parsed.note);
     brain.sent(mem, st, parsed, Date.now());
@@ -249,10 +255,4 @@ while (true) {
   console.log(`#${turns}  game ${clock(st.t || 0)}  ${seenDay.day ?? ''}  ${out ? (out.ms / 1000).toFixed(1) + 's' : '-'}  ${err ? 'NO USABLE ANSWER: ' + err : parsed.actions.map(a => a.type).join(', ')}`);
   if (err && out) console.log(`   the model said: ${JSON.stringify(out.text.slice(0, 200))}`);
   if (badInARow >= 10) { finish(`10 answers in a row could not be used (last: ${err}). See "Your own system prompt" and "If something goes wrong" in README.txt`); break; }
-
-  // on a game that pauses, the game clock must not have moved during a long answer
-  if (CAN_PAUSE && !warnedNoPause && out && out.ms > 4000) {
-    const now = await getState().catch(() => null);
-    if (now?.state && now.state.t - st.t >= 4) { warnedNoPause = true; console.log('WARNING: the game kept running while your model was answering. This run is not comparable with ours.'); log({ t: Date.now() - t0, warning: 'game did not pause' }); }
-  }
 }
