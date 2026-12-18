@@ -1,8 +1,8 @@
 # We expected Claude to top our game eval. Opus lost to GPT-6.3 and DeepSeek 1214
 
-[![Claude vs GPT: Claude Fable 5.2 3rd, Claude Opus 5.5 6th, GPT-6.2 Astra 1st, GPT-6.3 Astra 2nd. Open the full report.](assets/report-banner.jpg)](https://ktlo-eval.farsurf.com/report/)
+[![Claude vs GPT: Claude Fable 5.2 3rd, Claude Opus 5.5 6th, GPT-6.2 Astra 1st, GPT-6.3 Astra 2nd. Open the full report.](assets/report-banner.jpg)](https://ktlo-eval.farsurf.com/results/)
 
-**[Read the full report, with a side-by-side replay of all 21 runs →](https://ktlo-eval.farsurf.com/report/)**
+**[Read the full report, with a side-by-side replay of all 21 runs →](https://ktlo-eval.farsurf.com/results/)**
 
 Seven AI models each played the same zombie survival game, **Keep the Lights On: Zombie Town**
 ([play it](https://ktlo.farsurf.com)), alone, for 30 minutes of game time, on three maps. This repository holds

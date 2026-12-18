@@ -27,6 +27,5 @@ THE PERSON'S INSTRUCTIONS TO YOU (follow them):
 The user message holds the model's last 10 moves (`YOUR RECENT MOVES (oldest first):`) followed by `NOW:` and the
 current game state as JSON. The code that builds both is `request()` in [`kit/brain.cjs`](../kit/brain.cjs).
 
-Claude Opus 5.5 ran through Anthropic's Claude Code in non-interactive mode, with no tools and this text as its entire
-system prompt. Opus and Claude Fable 5.2 (run through Anthropic's API) received prompts of the same size within 27 tokens:
-48,810 and 48,783 tokens on map 1001.
+Claude Opus 5.5 ran with no tools and this text as its entire system prompt. Opus and Claude Fable 5.2 received prompts
+of the same size within 27 tokens: 48,810 and 48,783 tokens on map 1001.
