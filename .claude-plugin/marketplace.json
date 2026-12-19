@@ -1,0 +1,15 @@
+{
+  "name": "farsurf-ktlo-eval",
+  "owner": {
+    "name": "farsurf",
+    "email": "hi@farsurf.com"
+  },
+  "description": "The kit of the Keep the Lights On model evaluation, as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "ktlo-model-eval",
+      "source": "./kit",
+      "description": "Run your own AI model in the game Keep the Lights On, review its last run, and play the next run with the plan the review writes."
+    }
+  ]
+}

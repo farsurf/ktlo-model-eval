@@ -165,6 +165,16 @@ back, most of it the model's thinking; each extra log adds about 40,000 to 50,00
 one log) cost about 2 US cents. A 30-minute run sends 5 to 10 million. Check that your model's context
 window holds what it prints before the call ("about N tokens to send"); give it fewer logs if not.
 
+LET YOUR CODING AGENT DO IT
+---------------------------
+Open your coding agent (Claude Code, Codex, Devin or another) in this folder and say, for example, "review my last run
+and play again". AGENTS.md points it to skills/review-loop/SKILL.md: it finds your newest log, runs review.mjs, starts
+run.mjs with the plan, and compares the two runs' days. It asks you for what it cannot find (your API address, model).
+Your key stays in PILOT_API_KEY, set by you; the agent never needs to see it. The plan always comes from review.mjs,
+never from the agent, so every review uses the same prompt. You still open the printed game address and press Play.
+In Claude Code you can also install it as a plugin: /plugin install ktlo-model-eval --marketplace farsurf/llm-survival-game-eval
+(older versions: /plugin marketplace add farsurf/llm-survival-game-eval, then /plugin install ktlo-model-eval@farsurf-ktlo-eval)
+
 IF SOMETHING GOES WRONG
 -----------------------
 - Stays at "Waiting for the run to start": did you press "Play" (or, if the program asked for a room, "Start" in the

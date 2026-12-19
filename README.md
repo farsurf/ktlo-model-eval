@@ -72,6 +72,12 @@ To carry lessons from one run into the next, `node review.mjs` has your model re
 write a short plan, which you then give the next run with `--instructions` (one model call; with one log, about 1% of
 the tokens a run sends). See [`kit/README.txt`](kit/README.txt).
 
+If you hand work to a coding agent (Claude Code, Codex, Devin and others), open it in this repository or the `kit`
+folder and say "review my last run and play again": `AGENTS.md` points it to the steps in
+[`kit/skills/review-loop/SKILL.md`](kit/skills/review-loop/SKILL.md). In Claude Code you can also install them as a
+plugin: `/plugin install ktlo-model-eval --marketplace farsurf/llm-survival-game-eval` (older versions:
+`/plugin marketplace add farsurf/llm-survival-game-eval`, then `/plugin install ktlo-model-eval@farsurf-ktlo-eval`).
+
 The game pauses while your model answers, as in our runs. Step-by-step instructions, our exact settings per model, costs to expect, and how to use your
 own prompt are in [`kit/README.txt`](kit/README.txt).
 
