@@ -160,8 +160,9 @@ Options: --target-day N (the goal: a HUD day of N or more; without it, the highe
 run), --minutes N (default 30), --max-chars N (longest plan, default 4000), --think LEVEL (default medium), --dry-run
 (write what would be sent to a file and stop, without calling the model). node review.mjs --help lists them all.
 
-Cost: one call. With one log it sends about 60,000 tokens (about half of it the rulebook) and gets a few thousand back;
-each extra log adds about 30,000 to 40,000. A 30-minute run sends 5 to 10 million. Check that your model's context
+Cost: one call. With one log it sends about 80,000 tokens (about half of it the rulebook) and gets up to about 10,000
+back, most of it the model's thinking; each extra log adds about 40,000 to 50,000. Our test call (DeepSeek V4.1 Flash,
+one log) cost about 2 US cents. A 30-minute run sends 5 to 10 million. Check that your model's context
 window holds what it prints before the call ("about N tokens to send"); give it fewer logs if not.
 
 IF SOMETHING GOES WRONG

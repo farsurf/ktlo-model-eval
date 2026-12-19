@@ -88,7 +88,8 @@ const prompt = fill(readText(path.join(HERE, 'prompts', 'review.txt')), {
   INSTRUCTIONS: readText(opts['--instructions'] ?? path.join(HERE, 'prompts', 'task.txt')),
   LOGS: logText,
 });
-const estTokens = Math.round(prompt.length / 4);
+// about 3 characters a token: DeepSeek counted 78,210 for 245,000 characters of this prompt (a rulebook, JSON logs)
+const estTokens = Math.round(prompt.length / 3);
 console.log(`${logs.length} log(s); about ${estTokens.toLocaleString('en')} tokens to send (a 30-minute run sends several million).`);
 if (DRY) { fs.writeFileSync(OUT + '.prompt.txt', prompt + '\n'); console.log(`Written, not sent: ${OUT}.prompt.txt`); process.exit(0); }
 
