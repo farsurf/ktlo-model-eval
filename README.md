@@ -68,12 +68,16 @@ Claude's API). Nothing else to install.
 5. Start the game as the kit tells you. After 30 game minutes it prints the day reached and writes a log like the ones
    in `logs/`.
 
+To carry lessons from one run into the next, `node review.mjs` has your model read its own logs outside the game and
+write a short plan, which you then give the next run with `--instructions` (one model call; with one log, about 1% of
+the tokens a run sends). See [`kit/README.txt`](kit/README.txt).
+
 The game pauses while your model answers, as in our runs. Step-by-step instructions, our exact settings per model, costs to expect, and how to use your
 own prompt are in [`kit/README.txt`](kit/README.txt).
 
 ## License
 
-- Code (`kit/run.mjs`, `kit/brain.cjs`): MIT.
+- Code (`kit/run.mjs`, `kit/review.mjs`, `kit/brain.cjs`): MIT.
 - Prompts, logs, results, documentation and the recordings: CC BY 4.0. Free to use, including commercially, with credit
   to the game and a link back to https://ktlo-eval.farsurf.com/.
 

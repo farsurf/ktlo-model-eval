@@ -5,8 +5,8 @@
 Before every run the screen goes black and shows two lines: "Keep the lights on until help arrives" and "Finding the
 missing scientist will help". What a player is after: to live until help arrives (help comes on a later counting day:
 the more nights the team lives through, and the higher its day multiplier, the sooner), with the generator fuelled and
-growing, since its light is what keeps the team alive; and to finish the Serum Plan, which starts with finding the
-missing scientist, Dr. Reyes.
+growing, since its light is what keeps the team alive; and to finish the Serum Plan, whose four steps include finding
+the missing scientist, Dr. Reyes.
 
 How a run goes, as the game's design intends it:
 - Moment to moment (5-30 s): smash a car, kill a zombie, open a container, pour a can into the generator, put a battery
@@ -77,7 +77,7 @@ Evacuation offers the primary victory condition:
   - If `Stay` wins, the team remains in endless survival mode. The helicopter departs and comes back much later.
 
 ### The Serum Plan (Main Quest)
-The Serum Plan has four steps, shown on the camp Serum Progress Board. At each site the guards and the key holder wear a band on the left upper arm in the colour of that site's door. Dr. Reyes (step 1) sets up the Lab Bench; the other three things may be brought in any order, before or after her: one brought home before she is back waits at the bench place and goes onto the bench once she has set it up. Completing each step grants a permanent +1 bonus to the Counting Day multiplier (up to +4 total) and advances the main story:
+The Serum Plan has four steps, shown on the camp Serum Progress Board. At each site the guards and the key holder wear a band on the left upper arm in the colour of that site's door. The four steps may be done in any order. Each of the three things counts the moment it is let go at the Lab Area at the edge of the camp light, whether Dr. Reyes is back or not: its device stands there, and when Dr. Reyes is back she sets up the Lab Bench in the same place. Completing each step grants a permanent +1 bonus to the Counting Day multiplier (up to +4 total) and advances the main story:
 
 1. **Step 1: Dr. Reyes**
    - **Location**: Elementary School (Ring 2), inside the school library behind a locked red door (`key_red`).
@@ -88,18 +88,20 @@ The Serum Plan has four steps, shown on the camp Serum Progress Board. At each s
 2. **Step 2: Sample Cooler**
    - **Location**: Dock Aquarium (Ring 4), inside the cold storage room behind a locked blue door (`key_blue`).
    - **Execution**: Clear the aquarium security guards outside the room. The Aquarium Guard Zombie emerges with `key_blue`. Unlock the blue door to retrieve the `Sample Cooler`.
-   - **Transport**: The Sample Cooler cannot fit into any backpack (`drag_only`). It must be dragged by hand back to camp across the ground and placed beside the Lab Bench.
+   - **Transport**: The Sample Cooler cannot fit into any backpack (`drag_only`). It must be dragged by hand back to camp across the ground and let go at the Lab Area (the Lab Bench once Dr. Reyes is back).
    - **Reward**: Checked off on the board; +1 day multiplier.
 3. **Step 3: Portable Centrifuge**
    - **Location**: Fairground Manager's Office (Ring 4), a one-room hut beside the haunted house, behind a locked yellow door (`key_yellow`).
    - **Execution**: Clear the 2 Bloater guards on the open ground in front of the office. The Fairground Manager Zombie then comes out of the office with `key_yellow`; defeat it. Unlock the yellow door: the `Portable Centrifuge` stands in the room behind it.
-   - **Transport**: Too heavy for backpacks (`drag_only`). Must be dragged by hand back to camp and delivered to the Lab Bench.
+   - **Transport**: Too heavy for backpacks (`drag_only`). Must be dragged by hand back to camp and let go at the Lab Area (the Lab Bench once Dr. Reyes is back).
    - **Reward**: Checked off on the board; +1 day multiplier.
 4. **Step 4: Culture Reagents**
    - **Location**: Children's Hospital Isolation Ward (Ring 6), behind a locked grey door (`key_grey`).
    - **Execution**: The ward corridor is patrolled by 6 Armored Zombies and the Head Nurse Zombie (who continuously heals surrounding zombies for 3 HP/s in a 20-unit radius). Eliminate the guards and defeat the Head Nurse Zombie to obtain `key_grey`.
-   - **Transport**: The Culture Reagents crate fits inside a backpack (`take_categories`). Pick it up or store it in a bag, return to camp, and place it at the Lab Bench.
-   - **Completion**: Dr. Reyes finishes the cure (`It's done. The serum works. I'm going to try the radio.`) and contacts external command. Checked off on the board; +1 day multiplier.
+   - **Transport**: The Culture Reagents crate fits inside a backpack (`take_categories`). Pick it up or store it in a bag, return to camp, and let it out of the bag at the Lab Area (the Lab Bench once Dr. Reyes is back).
+   - **Reward**: Checked off on the board; +1 day multiplier.
+
+When the last of the four steps is done, whichever it is, Dr. Reyes finishes the cure (`It's done. The serum works. I'm going to try the radio.`) and contacts external command.
 
 ---
 
@@ -884,7 +886,7 @@ Weather conditions are randomly rolled at dawn each real day and transition smoo
 The Dismantler is a green machine with a hopper on top. It stands in the camp from the start, next to the workbench, about 3 m from the generator. It chews salvage into the camp's shared Parts or Wood (0.5 s each):
 - **Feeding it**: stand within 2.0 meters of it with the backpack in your hands and press [F] without aiming (the bag's top item goes in if the Dismantler takes it), or drag the object onto it.
 - **What it gives**: Wood piece: 1 Wood. Small Part: 1 Part. Iron Junk: 1 Part. Desk Fan, Household Radio: 3 Parts each. Microwave: 4 Parts. Washing Machine: 5 Parts. Large Car Part: 5–8 Parts. Helicopter Debris Part, Cinema Projector: 8 Parts each. Cardboard: 2 Wood.
-- A Military Circuit Board let out beside it is chewed into 10 Parts: keep the boards a recipe needs away from it.
+- A Military Circuit Board let out into it is not chewed: it counts as one of the workbench's Circuit Boards, the same as handing it to the workbench.
 - Taken out of the bag anywhere else, these objects only drop on the ground and count for nothing.
 
 ### Workbench Progression and Blueprints

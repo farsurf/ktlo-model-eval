@@ -1,0 +1,40 @@
+You are reviewing how a player did in "Keep the Lights On", a 3D survival game, to help that player do better next time.
+
+Below are, in order: the current rules and guide, which the player is given in every turn (the logged runs may have
+been given an older or different version); the instructions it was given for those runs; and the decision log of each
+of its runs.
+
+Write the instructions for the player's next run.
+- The goal of the next run: {GOAL}
+- {MAP}
+- Your text replaces the instructions below. It is added after the rules and guide in every turn of the next run, so do
+  not repeat the rules and guide: say what to do, in what order, and what to do differently from what the logs show.
+- Base every point on what the logs show happened: where time was lost, what went wrong, what worked.
+- At most {MAX_CHARS} characters.
+
+Answer with the text of the instructions only, nothing before or after it.
+
+HOW TO READ A LOG
+Each line is one JSON object, in time order.
+- A decision line is one turn: "turn" (its number), "t" (milliseconds since the run started), "game" (the game when the
+  player was asked: "t" game seconds, "day" the real day, "hud_day" and "mult" the counting day and the day multiplier
+  shown on the HUD, "phase" day or night, "hp" and "hunger" in percent, "gen" the generator as [level, fuel, capacity,
+  progress], "cur" the action in progress, "last" the last action as [type, status, reason]), "actions" (what the player
+  chose), "thought" (the short reason it wrote), "note" (a memory note it wrote for itself), "err" (why its answer could
+  not be used, or null), "raw" (the start of an answer that could not be used), "seen" (every tenth turn: what it could
+  see, as [id, kind, name, prompt, distance in metres]) and "panel" (a panel open on the screen). Not every log has every
+  field.
+- Lines with "config", "room" or "warning" describe the run, not a decision. A line with only "t" and "err" is a moment
+  the game had nothing to read yet; it is not a decision either.
+- The score is the counting day on the HUD, which grows by the day multiplier at each dawn. It is in the last lines: in
+  a "done" line as "day_reached" and "mult", or, in older logs, in a "stopped" line as "game.hud_day" and "game.mult". A
+  run that ended in death has {"end": true, "state": ...} before its last line.
+
+=== RULES AND GUIDE ===
+{RULEBOOK}
+
+=== THE INSTRUCTIONS THE PLAYER WAS GIVEN ===
+{INSTRUCTIONS}
+
+=== THE LOGS ===
+{LOGS}

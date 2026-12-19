@@ -138,6 +138,32 @@ decision: the actions, the model's short "thought", the token usage and the game
 Your API key is not in it.
 
 
+LEARN FROM YOUR OWN RUNS: review.mjs
+------------------------------------
+To carry what your model learned in one run into the next, do it in two steps. Do not paste the rulebook or a log into
+--instructions: the rulebook is already sent in every turn, and a whole log does not fit in a turn.
+
+  1. Outside the game, your model reads its own logs and writes a short plan (one model call):
+
+     node review.mjs --api https://api.openai.com/v1/chat/completions --model MODEL_NAME run-MODEL_NAME-map4242-....jsonl
+     (or --provider anthropic, as for run.mjs; the key is PILOT_API_KEY again)
+
+     It sends the rulebook (prompts/manual.txt + prompts/guide.md), the instructions those runs had (prompts/task.txt,
+     or --instructions FILE if you used your own) and the logs you name, and writes plan-<model>-<time>.txt.
+     The words it sends are in prompts/review.txt.
+
+  2. Play the next run with that plan as its instructions:
+
+     node run.mjs --api ... --model MODEL_NAME --instructions plan-MODEL_NAME-....txt
+
+Options: --target-day N (the goal: a HUD day of N or more; without it, the highest day), --seed N (the map of the next
+run), --minutes N (default 30), --max-chars N (longest plan, default 4000), --think LEVEL (default medium), --dry-run
+(write what would be sent to a file and stop, without calling the model). node review.mjs --help lists them all.
+
+Cost: one call. With one log it sends about 60,000 tokens (about half of it the rulebook) and gets a few thousand back;
+each extra log adds about 30,000 to 40,000. A 30-minute run sends 5 to 10 million. Check that your model's context
+window holds what it prints before the call ("about N tokens to send"); give it fewer logs if not.
+
 IF SOMETHING GOES WRONG
 -----------------------
 - Stays at "Waiting for the run to start": did you press "Play" (or, if the program asked for a room, "Start" in the
