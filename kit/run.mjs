@@ -31,7 +31,7 @@ The API key is read from the environment variable PILOT_API_KEY.
   --minutes N           game minutes to play (default 30)
   --log FILE            where to write the log (default: run-<model>-map<seed>-<time>.jsonl in the current folder)
   --call-timeout-s N    give up on one model call after N seconds and ask again (default 45)
-  --site URL            game address (default https://ktlo.farsurf.com)
+  --site URL            game address (default https://ktlo.farsurf.com/pin8d01, the frozen copy of the game)
   --code C --key K      reuse the code and key of an earlier game address`;
 
 const KNOWN = ['--api', '--model', '--provider', '--seed', '--think', '--max-tokens', '--system', '--instructions', '--minutes', '--log', '--call-timeout-s', '--site', '--code', '--key'];
@@ -57,7 +57,7 @@ if (!API) die('--api is required: the full chat completions URL, e.g. https://ap
 const THINK = opt('--think', 'low');
 if (!['low', 'medium', 'high', 'off', 'none'].includes(THINK)) die('--think is low, medium, high, off or none');
 const MAX_TOKENS = num('--max-tokens', PROVIDER === 'anthropic' ? 8000 : 2000);
-const SITE = opt('--site', 'https://ktlo.farsurf.com').replace(/\/$/, '');
+const SITE = opt('--site', 'https://ktlo.farsurf.com/pin8d01').replace(/\/$/, '');
 // the game server's address is the site's root, also when the game page is in a folder under it
 const SERVER = new URL(SITE).origin;
 const SEED = num('--seed', 4242);

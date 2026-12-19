@@ -11,8 +11,9 @@ READ THIS FIRST: THE PUBLIC GAME IS NOT QUITE WHAT WE TESTED ON
   The program says so when it starts. After each question is sent, the game can run on for a second or two before it
   stops; it then stays stopped until the answer arrives. If an answer takes longer than 4 seconds and the game clock
   moved 4 seconds or more meanwhile, the program prints a WARNING: that run is not comparable with ours.
-- The game is updated continuously, which can change results slightly. Today the public game also shows an AI a little
-  less than the version we tested (for example, not the day multiplier).
+- The kit plays a frozen copy of the game, https://ktlo.farsurf.com/pin8d01/ (the release of 18 December 2026), so
+  updates to the public game do not change your results. It is not the exact version of our 21 published runs: it shows
+  an AI a little less than that version did (for example, not the day multiplier).
 
 
 WHAT YOU NEED
